@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #FAF9F7;
+  color: #0F172A;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+[data-suit='symbiote'] body,
+body[data-suit='symbiote'] {
+  background-color: #0A0A0A;
+  color: #F8FAFC;
+}
+
+.comic-title {
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #0F172A;
+  text-shadow: 3px 3px 0px #DC2626;
+}
+
+[data-suit='symbiote'] .comic-title {
+  color: #FFFFFF;
+  text-shadow: 3px 3px 0px #FB2629;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.web-watermark {
+  filter: invert(1);
+  mix-blend-mode: multiply;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.hero-web-watermark {
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+[data-suit='symbiote'] .hero-web-watermark,
+[data-suit='symbiote'] .about-web-spin-cw,
+[data-suit='symbiote'] .about-web-spin-ccw,
+[data-suit='symbiote'] .skills-bg-web,
+[data-suit='symbiote'] .exp-web-tr,
+[data-suit='symbiote'] .exp-web-bl,
+[data-suit='symbiote'] .edu-bg-web,
+[data-suit='symbiote'] .contact-bg-web {
+  filter: invert(1) brightness(1.15);
+  opacity: 0.18;
+}
+
+.hero-suit-img {
+  mix-blend-mode: multiply;
+}
+
+[data-suit='symbiote'] .hero-reveal-container {
+  -webkit-mask-image: radial-gradient(ellipse 46% 84% at 50% 60%, #000 45%, rgba(0, 0, 0, 0.45) 70%, transparent 90%);
+  mask-image: radial-gradient(ellipse 46% 84% at 50% 60%, #000 45%, rgba(0, 0, 0, 0.45) 70%, transparent 90%);
+}
+
+[data-suit='symbiote'] .hero-suit-img {
+  mix-blend-mode: normal;
+}
+
+.hero-reveal-layer {
+  background-color: #FAF9F7;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  -webkit-mask-image: radial-gradient(circle 235px at var(--mx, 50%) var(--my, 35%), #000 0%, rgba(0, 0, 0, 0.92) 52%, rgba(0, 0, 0, 0.45) 72%, transparent 90%);
+  mask-image: radial-gradient(circle 235px at var(--mx, 50%) var(--my, 35%), #000 0%, rgba(0, 0, 0, 0.92) 52%, rgba(0, 0, 0, 0.45) 72%, transparent 90%);
+}
+
+[data-suit='symbiote'] .hero-reveal-layer {
+  background-color: transparent;
+}
+
+.hero-reveal-container.is-revealing .hero-reveal-layer {
+  opacity: 1;
+}
+
+/* Symbiote Dark Mode Surface & Text Overrides */
+[data-suit='symbiote'] .suit-surface {
+  background-color: #0A0A0A !important;
+  border-color: #262626 !important;
+}
+
+[data-suit='symbiote'] .suit-surface-alt {
+  background-color: #0E0E0E !important;
+  border-color: #262626 !important;
+}
+
+[data-suit='symbiote'] .suit-card {
+  background-color: #141414 !important;
+  border-color: #262626 !important;
+}
+
+[data-suit='symbiote'] .suit-card-subtle {
+  background-color: #1A1A1A !important;
+  border-color: #2E2E2E !important;
+}
+
+[data-suit='symbiote'] .suit-heading {
+  color: #FFFFFF !important;
+}
+
+[data-suit='symbiote'] .suit-text {
+  color: #CBD5E1 !important;
+}
+
+[data-suit='symbiote'] .suit-muted {
+  color: #94A3B8 !important;
+}
+
+[data-suit='symbiote'] .suit-accent {
+  color: #FB2629 !important;
+}
+
+[data-suit='symbiote'] .suit-input {
+  background-color: #0F0F0F !important;
+  border-color: #2E2E2E !important;
+  color: #F8FAFC !important;
+}
+
+[data-suit='symbiote'] .suit-input::placeholder {
+  color: #64748B !important;
+}
+
+[data-suit='symbiote'] .suit-pill {
+  background-color: #181818 !important;
+  border-color: #2E2E2E !important;
+  color: #E2E8F0 !important;
+}
+
+.marquee-track,
+.marquee-track-rev {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.spidey-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(220, 38, 38, 0.45) transparent;
+}
+
+.spidey-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.spidey-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.spidey-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(220, 38, 38, 0.45);
+  border-radius: 9999px;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print,
+  header,
+  .spidey-bot-root {
+    display: none !important;
+  }
+}
